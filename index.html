@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio de desenvolvedor de software</title>
+<meta name="claude:search" content="Portfólio de desenvolvedor de software com apresentação, competências, projetos, serviços e contato. Tem tema claro, tema escuro verde com chuva de caracteres japoneses e idiomas português, inglês e espanhol.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--fg:#14212b;--mut:#536471;--ac:#0b6e63;--on:#fff;--line:#d8e0e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#020a05;--card:#07160d;--fg:#d9f7e3;--mut:#8fb89d;--ac:#35e07a;--on:#02150a;--line:#163d25;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.4rem)}h2{font-size:2rem;margin-bottom:24px}h3{font-size:1.15rem;margin-bottom:8px}
+a{color:var(--ac)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 5%;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav{display:flex;gap:18px;overflow-x:auto;flex:1;white-space:nowrap}nav a{color:var(--fg);text-decoration:none}nav a:hover{color:var(--ac)}
+select,.btn,input,textarea{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px}
+.btn{cursor:pointer;text-decoration:none;display:inline-block;font-weight:600}
+.main{background:var(--ac);color:var(--on);border-color:var(--ac)}
+section{padding:72px 5%;max-width:1100px;margin:auto}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35;display:none}[data-theme=dark] canvas{display:block}
+.hero section{position:relative;display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center}
+.hero .txt{flex:1 1 320px;background:radial-gradient(closest-side,var(--bg) 60%,transparent)}
+.photo{width:230px;height:270px;border-radius:120px 120px 16px 16px;border:2px solid var(--ac);background:var(--card);display:grid;place-items:center;text-align:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.role{font-size:1.3rem;color:var(--ac);font-weight:600;margin:12px 0}
+p{color:var(--mut);max-width:65ch}
+.actions,.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.9rem}
+.list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.list div{grid-template-columns:1fr}}
+.thumb{height:110px;border-radius:8px;margin-bottom:14px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 12px)}
+form{display:grid;gap:12px;max-width:520px;margin-top:20px}label{display:grid;gap:4px}textarea{min-height:120px}
+footer{text-align:center;padding:30px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<strong id="brand"></strong>
+<nav id="nav"></nav>
+<select id="lang" aria-label="Idioma / Language"><option value="0">PT</option><option value="1">EN</option><option value="2">ES</option></select>
+<button class="btn" id="theme" aria-label="Alternar tema / Toggle theme">◐</button>
+</header>
+
+<div class="hero" id="home"><canvas id="rain"></canvas><section>
+<div class="txt"><h1 id="name"></h1><div class="role" data-t="role"></div><p data-t="summary"></p>
+<div class="actions"><a class="btn main" href="#contact" data-t="talk"></a><a class="btn" href="#work" data-t="see"></a></div></div>
+<div class="photo" id="photo"></div>
+</section></div>
+
+<section id="about"><h2 data-t="n1"></h2><p data-t="about"></p><div class="grid" id="diff" style="margin-top:28px"></div></section>
+<section id="skills"><h2 data-t="n2"></h2><div class="grid" id="sk"></div></section>
+<section id="work"><h2 data-t="n3"></h2><div class="actions" id="filters" style="margin:0 0 20px"></div><div class="grid" id="projects"></div></section>
+<section id="services"><h2 data-t="n4"></h2><div class="list" id="serv"></div></section>
+<section id="contact"><h2 data-t="n5"></h2><p data-t="cta"></p>
+<form id="form"><label><span data-t="fn"></span><input id="f1" required></label><label><span>E-mail</span><input id="f2" type="email" required></label><label><span data-t="msg"></span><textarea id="f3" required></textarea></label><button class="btn main" data-t="send"></button><p id="status" role="status"></p></form>
+<div class="actions" id="social"></div></section>
+<footer id="foot"></footer>
+
+<script>
+// ===== EDITE AQUI SEUS DADOS =====
+const ME={nome:"Seu Nome",email:"seuemail@exemplo.com",foto:"", // foto: "minha-foto.jpg"
+redes:{GitHub:"https://github.com/",LinkedIn:"https://www.linkedin.com/",Instagram:"https://www.instagram.com/"}};
+// Cada texto está na ordem [português, inglês, espanhol]
+const T={
+n1:["Sobre mim","About me","Sobre mí"],n2:["Competências","Skills","Competencias"],n3:["Portfólio","Portfolio","Portafolio"],n4:["Serviços","Services","Servicios"],n5:["Contato","Contact","Contacto"],
+role:["Desenvolvedor de Software | Backend Java","Software Developer | Java Backend","Desarrollador de Software | Backend Java"],
+summary:["Construo APIs e sistemas backend com Java e Spring Boot, com testes que descrevem o que o negócio espera.","I build APIs and backend systems with Java and Spring Boot, with tests that describe what the business expects.","Construyo APIs y sistemas backend con Java y Spring Boot, con pruebas que describen lo que el negocio espera."],
+talk:["Vamos conversar","Let’s talk","Hablemos"],see:["Ver projetos","See projects","Ver proyectos"],
+about:["[Conte sua trajetória: há quantos anos desenvolve, em quais empresas ou setores atuou e o que mais gosta de resolver.] Ajudo empresas e clientes a transformar regras de negócio em software confiável e fácil de manter.","[Tell your story: years of experience, companies or industries, and the problems you enjoy solving.] I help companies and clients turn business rules into reliable, maintainable software.","[Cuente su trayectoria: años de experiencia, empresas o sectores y los problemas que le gusta resolver.] Ayudo a empresas y clientes a convertir reglas de negocio en software fiable y fácil de mantener."],
+cta:["Tem um projeto ou uma vaga? Escreva e conte o que você precisa.","Have a project or an opening? Tell me what you need.","¿Tiene un proyecto o una vacante? Cuénteme qué necesita."],
+fn:["Nome","Name","Nombre"],msg:["Mensagem","Message","Mensaje"],send:["Preparar e-mail","Prepare email","Preparar correo"],
+status:["Se o seu e-mail não abrir, escreva para ","If your email app doesn’t open, write to ","Si su correo no se abre, escriba a "]};
+const DIFF=[
+[["Qualidade com BDD","Quality with BDD","Calidad con BDD"],["Cenários claros que aproximam negócio e código.","Clear scenarios that connect business and code.","Escenarios claros que acercan negocio y código."]],
+[["Infraestrutura como código","Infrastructure as code","Infraestructura como código"],["Ambientes reproduzíveis com Terraform e AWS.","Reproducible environments with Terraform and AWS.","Entornos reproducibles con Terraform y AWS."]],
+[["Comunicação direta","Clear communication","Comunicación directa"],["Prazos, riscos e decisões explicados sem jargão.","Deadlines, risks and decisions explained plainly.","Plazos, riesgos y decisiones sin jerga."]]];
+const SK=[
+[["Habilidades","Skills","Habilidades"],["Java","Spring Boot","REST API","BDD","SQL","AWS DynamoDB","Terraform"]],
+[["Formação","Education","Formación"],["[Curso, instituição, ano]"]],
+[["Certificações","Certifications","Certificaciones"],["[Certificação, emissor, ano]"]]];
+// categoria, título, descrição, tecnologias, link
+const PR=[
+["API",["API de core banking","Core banking API","API de core banking"],["Clientes e contas com API REST e consultas em banco de dados.","Customers and accounts with a REST API and database queries.","Clientes y cuentas con API REST y consultas a base de datos."],"Java, Spring Boot, SQL",""],
+["Cloud",["Aplicação com DynamoDB","DynamoDB application","Aplicación con DynamoDB"],["Aplicação Spring Boot com infraestrutura criada por Terraform.","Spring Boot app with infrastructure provisioned by Terraform.","Aplicación Spring Boot con infraestructura creada con Terraform."],"Java, AWS, Terraform",""],
+["QA",["Testes com BDD","BDD testing","Pruebas con BDD"],["Configuração e implementação de testes de comportamento.","Setup and implementation of behavior tests.","Configuración e implementación de pruebas de comportamiento."],"Java, BDD",""]];
+const SV=[
+[["APIs e backend","APIs and backend","APIs y backend"],["Desenho e desenvolvimento de APIs REST, regras de negócio e integração com bancos de dados.","Design and development of REST APIs, business rules and database integration.","Diseño y desarrollo de APIs REST, reglas de negocio e integración con bases de datos."]],
+[["Testes automatizados","Automated testing","Pruebas automatizadas"],["Cenários BDD, testes de integração e proteção contra regressões.","BDD scenarios, integration tests and regression protection.","Escenarios BDD, pruebas de integración y protección contra regresiones."]],
+[["Nuvem e infraestrutura","Cloud and infrastructure","Nube e infraestructura"],["Recursos AWS descritos em Terraform, com documentação.","AWS resources defined in Terraform, with documentation.","Recursos AWS definidos en Terraform, con documentación."]],
+[["Manutenção e evolução","Maintenance and evolution","Mantenimiento y evolución"],["Correções, refatoração e novas funções em sistemas existentes.","Fixes, refactoring and new features in existing systems.","Correcciones, refactorización y nuevas funciones en sistemas existentes."]]];
+// ===== FIM DA ÁREA DE EDIÇÃO =====
+const $=i=>document.getElementById(i),root=document.documentElement;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let L=+get("lang")||0,F="";
+const card=(h,b)=>`<article class="card">${h?`<h3>${h}</h3>`:""}${b}</article>`,chips=a=>`<div class="chips">${a.map(x=>`<span>${x}</span>`).join("")}</div>`;
+function render(){
+root.lang=["pt-BR","en","es"][L];$("lang").value=L;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][L]);
+$("nav").innerHTML=["about","skills","work","services","contact"].map((id,i)=>`<a href="#${id}">${T["n"+(i+1)][L]}</a>`).join("");
+$("diff").innerHTML=DIFF.map(d=>card(d[0][L],`<p>${d[1][L]}</p>`)).join("");
+$("sk").innerHTML=SK.map(s=>card(s[0][L],chips(s[1]))).join("");
+$("filters").innerHTML=["",...new Set(PR.map(p=>p[0]))].map(c=>`<button class="btn ${c==F?"main":""}" data-f="${c}">${c||["Todos","All","Todos"][L]}</button>`).join("");
+$("projects").innerHTML=PR.filter(p=>!F||p[0]==F).map(p=>card("",`<div class="thumb"></div><h3>${p[1][L]}</h3><p>${p[2][L]}</p>${chips(p[3].split(", "))}${p[4]?`<p><a href="${p[4]}" target="_blank" rel="noopener">${["Ver projeto","View project","Ver proyecto"][L]}</a></p>`:""}`)).join("");
+$("serv").innerHTML=SV.map(s=>`<div><h3>${s[0][L]}</h3><p>${s[1][L]}</p></div>`).join("");
+$("status").textContent="";
+}
+$("brand").textContent=$("name").textContent=ME.nome;
+$("foot").textContent="© "+new Date().getFullYear()+" "+ME.nome;
+$("photo").innerHTML=ME.foto?`<img src="${ME.foto}" alt="${ME.nome}">`:"<span>Sua foto<br>Your photo</span>";
+$("social").innerHTML=Object.entries(ME.redes).map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+$("lang").onchange=e=>{L=+e.target.value;set("lang",L);render()};
+$("filters").onclick=e=>{const b=e.target.closest("button");if(b){F=b.dataset.f;render()}};
+root.dataset.theme=get("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+$("theme").onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";root.dataset.theme=t;set("theme",t)};
+$("form").onsubmit=e=>{e.preventDefault();location.href=`mailto:${ME.email}?subject=${encodeURIComponent("Contato: "+$("f1").value)}&body=${encodeURIComponent($("f3").value+"\n\n"+$("f1").value+" <"+$("f2").value+">")}`;$("status").textContent=T.status[L]+ME.email};
+render();
+// chuva de caracteres japoneses (só no tema escuro)
+const c=$("rain"),x=c.getContext("2d"),K="アイウエオカキクケコサシスセソタチツテトナニヌネノ01";let drops=[];
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;drops=Array.from({length:Math.ceil(c.width/18)},()=>Math.random()*c.height/18|0)}
+function draw(){x.fillStyle="rgba(2,10,5,.12)";x.fillRect(0,0,c.width,c.height);x.fillStyle="#35e07a";x.font="15px monospace";drops.forEach((y,i)=>{x.fillText(K[Math.random()*K.length|0],i*18,y*18);drops[i]=y*18>c.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(let i=0;i<30;i++)draw()}else setInterval(()=>{if(root.dataset.theme=="dark")draw()},80);
+</script>
+</body>
+</html>
