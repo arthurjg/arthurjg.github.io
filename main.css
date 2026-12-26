@@ -1,0 +1,283 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #fff;
+  --fg: #14212b;
+  --mut: #536471;
+  --ac: #0b6e63;
+  --on: #fff;
+  --line: #d8e0e6;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="dark"] {
+  --bg: #020a05;
+  --card: #07160d;
+  --fg: #d9f7e3;
+  --mut: #8fb89d;
+  --ac: #35e07a;
+  --on: #02150a;
+  --line: #163d25;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 110px);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--ac);
+}
+
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 12;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  flex: 1;
+  white-space: nowrap;
+}
+
+nav a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ac);
+}
+
+select,
+.btn,
+input,
+textarea {
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  padding: 8px 14px;
+}
+
+.btn {
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.main {
+  background: var(--ac);
+  color: var(--on);
+  border-color: var(--ac);
+}
+
+section {
+  padding: 72px 5%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  display: none;
+}
+
+[data-theme="dark"] canvas {
+  display: block;
+}
+
+.hero section {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero .txt {
+  flex: 1 1 320px;
+  background: radial-gradient(closest-side, var(--bg) 60%, transparent);
+}
+
+.photo {
+  width: 230px;
+  height: 270px;
+  border-radius: 120px 120px 16px 16px;
+  border: 2px solid var(--ac);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.role {
+  font-size: 1.3rem;
+  color: var(--ac);
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+p {
+  color: var(--mut);
+  max-width: 65ch;
+}
+
+.actions,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 0.9rem;
+}
+
+.list div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .list div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.thumb {
+  height: 110px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 2px,
+    transparent 2px 12px
+  );
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+  margin-top: 20px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
